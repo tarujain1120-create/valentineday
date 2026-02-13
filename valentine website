@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #ffe6e6; color: #d63384; padding: 20px; }
+        .hidden { display: none; }
+        button { background-color: #ff69b4; color: white; border: none; padding: 10px 20px; margin: 10px; cursor: pointer; border-radius: 5px; }
+        button:hover { background-color: #ff1493; }
+        button.wrong { background-color: red; }
+        .quiz { margin: 20px; }
+        .question { margin-bottom: 20px; }
+        .love-letter { background-color: #fff; padding: 20px; border-radius: 10px; margin: 20px auto; max-width: 600px; }
+        .memories { display: flex; justify-content: center; flex-wrap: wrap; }
+        .memories img { max-width: 300px; max-height: 300px; margin: 10px; border-radius: 10px; }
+        .slide { display: none; }
+        .slide.active { display: block; }
+        .slideshow { position: relative; width: 100%; height: 400px; overflow: hidden; }
+        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1s ease-in-out; }
+        .slide.active { opacity: 1; }
+        .note { margin-top: 20px; font-style: italic; }
+    </style>
+</head>
+<body>
+    <h1>Will You Be My Valentine?</h1>
+    <div id="question">
+        <p>Hey, will you be my valentine?</p>
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+    
+    <div id="quiz" class="hidden">
+        <h2>Let's Test Our Love!</h2>
+        <p>Answer these questions about our relationship to unlock a special love letter. Get 2 wrong, and you start over!</p>
+        <div class="quiz">
+            <div class="question" id="q1">
+                <p>1. What's my love language?</p>
+                <button class="option" data-correct="false">A) hug you or kiss you</button>
+                <button class="option" data-correct="true">B) fight with you</button>
+                <button class="option" data-correct="false">C) being cringe</button>
+            </div>
+            <div class="question hidden" id="q2">
+                <p>2. What do I love most about you?</p>
+                <button class="option" data-correct="true">A) Your smile</button>
+                <button class="option" data-correct="false">B) Your hair</button>
+                <button class="option" data-correct="false">C) Your nature</button>
+            </div>
+            <div class="question hidden" id="q3">
+                <p>3. Where did we first say 'I love you'?</p>
+                <button class="option" data-correct="false">A) At a school</button>
+                <button class="option" data-correct="true">B) on instagram</button>
+                <button class="option" data-correct="false">C) On a date</button>
+            </div>
+            <div class="question hidden" id="q4">
+                <p>4. When did I say I love you?</p>
+                <button class="option" data-correct="false">A) 25 feb</button>
+                <button class="option" data-correct="true">B) 28 feb</button>
+                <button class="option" data-correct="false">C) 1 march</button>
+            </div>
+            <div class="question hidden" id="q5">
+                <p>5. when did we first kiss?</p>
+                <button class="option" data-correct="true">A) 25 june</button>
+                <button class="option" data-correct="false">B) 20 aug</button>
+                <button class="option" data-correct="false">C) 23 jan</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="love-letter" class="hidden">
+        <h2>Your Love Letter</h2>
+        <div class="love-letter">
+            <p>Dear [monty],</p>
+            <p>I miss you in all the quiet ways. In the silence before I fall asleep, in the morning light that touches my face without you meant to me. Every part of my day somehow leads back to you. A song, a memory and suddenly your smile is dancing in my mind again. I carry your voice in my heart like a favorite melody playing softly through everything I do. The distance may stretch between us, but it has only made my love for you grow deeper, steadier, stronger. You are not just the person I miss. You are the one I pray for, the one I dream with, the one I see at the end of every road. One day soon, all these I miss you will turn into I am here now. And I will hold you really hold you. The way my heart has been doing this whole time.</p>
+            <p>Happy Valentine's Day! From the moment we met, you've brought so much joy into my life. Your laughter lights up my world, and every memory we share is a treasure. I love you more than words can say. Will you be mine forever?</p>
+            <p>With all my love,<br>[your taru]</p>
+        </div>
+        <button id="next-to-memories">Continue to Memories</button>
+    </div>
+    
+    <div id="memories-slideshow" class="hidden">
+        <h2>Our Precious Memories</h2>
+        <div class="slideshow">
+            <div class="slide active" id="slide1">
+                <div class="memories">
+                    <img src="memory1.jpeg" alt="Memory 1" onerror="this.src='https://via.placeholder.com/200x150?text=Memory+1'">
+                    <img src="memory2.jpeg" alt="Memory 2" onerror="this.src='https://via.placeholder.com/200x150?text=Memory+2'">
+                </div>
+                <p class="note">Note for Page 1: Our first kiss photo.</p>
+            </div>
+            <div class="slide" id="slide2">
+                <div class="memories">
+                    <img src="memory3.jpeg" alt="Memory 3" onerror="this.src='https://via.placeholder.com/200x150?text=Memory+3'">
+                    <img src="memory4.jpeg" alt="Memory 4" onerror="this.src='https://via.placeholder.com/200x150?text=Memory+4'">
+                </div>
+                <p class="note">Note for Page 2: Laughing until we cried.</p>
+            </div>
+            <div class="slide" id="slide3">
+                <div class="memories">
+                    <img src="memory5.jpeg" alt="Memory 5" onerror="this.src='https://via.placeholder.com/200x150?text=Memory+5'">
+                    <img src="memory6.jpeg" alt="Memory 6" onerror="this.src='https://via.placeholder.com/200x150?text=Memory+6'">
+                </div>
+                <p class="note">Note for Page 3: Forever in my heart.</p>
+            </div>
+        </div>
+        <button id="prev-slide" class="hidden">Previous</button>
+        <button id="next-slide">Next</button>
+    </div>
+    
+    <div id="rejection" class="hidden">
+        <p>That's okay! Maybe next year? 😊</p>
+    </div>
+
+    <script>
+        let currentQuestion = 1;
+        const totalQuestions = 5;
+        let wrongCount = 0;
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        document.getElementById('yes').addEventListener('click', () => {
+            document.getElementById('question').classList.add('hidden');
+            document.getElementById('quiz').classList.remove('hidden');
+            resetQuiz();
+        });
+
+        document.getElementById('no').addEventListener('click', () => {
+            document.getElementById('question').classList.add('hidden');
+            document.getElementById('rejection').classList.remove('hidden');
+        });
+
+        document.querySelectorAll('.option').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const isCorrect = e.target.getAttribute('data-correct') === 'true';
+                if (!isCorrect) {
+                    e.target.classList.add('wrong');
+                    wrongCount++;
+                    if (wrongCount >= 2) {
+                        alert('Too many wrong answers! Starting over.');
+                        resetToStart();
+                        return;
+                    }
+                }
+                const question = e.target.closest('.question');
+                question.classList.add('hidden');
+                currentQuestion++;
+                if (currentQuestion <= totalQuestions) {
+                    document.getElementById(`q${currentQuestion}`).classList.remove('hidden');
+                } else {
+                    document.getElementById('quiz').classList.add('hidden');
+                    document.getElementById('love-letter').classList.remove('hidden');
+                }
+            });
+        });
+
+        document.getElementById('next-to-memories').addEventListener('click', () => {
+            document.getElementById('love-letter').classList.add('hidden');
+            document.getElementById('memories-slideshow').classList.remove('hidden');
+        });
+
+        document.getElementById('next-slide').addEventListener('click', () => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+            updateButtons();
+        });
+
+        document.getElementById('prev-slide').addEventListener('click', () => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            updateButtons();
+        });
+
+        function resetQuiz() {
+            currentQuestion = 1;
+            wrongCount = 0;
+            document.querySelectorAll('.question').forEach(q => q.classList.add('hidden'));
+            document.getElementById('q1').classList.remove('hidden');
+            document.querySelectorAll('.option').forEach(btn => btn.classList.remove('wrong'));
+        }
+
+        function resetToStart() {
+            document.getElementById('quiz').classList.add('hidden');
+            document.getElementById('love-letter').classList.add('hidden');
+            document.getElementById('memories-slideshow').classList.add('hidden');
+            document.getElementById('rejection').classList.add('hidden');
+            document.getElementById('question').classList.remove('hidden');
+            resetQuiz();
+        }
+
+        function updateButtons() {
+            document.getElementById('prev-slide').classList.toggle('hidden', currentSlide === 0);
+            document.getElementById('next-slide').classList.toggle('hidden', currentSlide === slides.length - 1);
+        }
+    </script>
+</body>
+</html>
